@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FabsChoiceGrabs – Listing Quick View (with Photos)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #475569; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .drop-active {
+      outline: 2px dashed #6366f1;
+      outline-offset: -4px;
+      background-color: rgba(99, 102, 241, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased transition-colors duration-200">
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-900 text-white dark:bg-indigo-500 text-sm font-extrabold shadow-sm shrink-0">FC</span>
+            <div>
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                FabsChoiceGrabs
+                <span class="hidden sm:inline text-slate-400 dark:text-slate-500 font-normal">–</span>
+                <span class="text-sm sm:text-base font-semibold text-slate-600 dark:text-slate-300 block sm:inline">Listing Quick View <span class="text-indigo-600 dark:text-indigo-400">(with Photos)</span></span>
+              </h1>
+            </div>
+          </div>
+          <!-- Theme Toggle Button (Mobile) -->
+          <button id="themeToggle" type="button" aria-label="Toggle dark mode"
+            class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            <span id="themeIconMobile">🌙</span>
+          </button>
+        </div>
+
+        <!-- Actions: Auto-Match Photos + Search + Theme Toggle -->
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full lg:w-auto">
+          <!-- Hidden Global Batch Input -->
+          <input id="autoMatchInput" type="file" multiple accept="image/*" class="hidden" />
+          <button id="autoMatchBtn" type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition shrink-0 cursor-pointer">
+            <span>📸</span>
+            <span>Auto-Match Photos</span>
+          </button>
+
+          <!-- Search Input -->
+          <div class="relative flex-1 min-w-[180px] sm:w-64">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+            <input id="searchInput" type="text" placeholder="Search title, model, filename..."
+              class="w-full pl-9 pr-8 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" />
+            <button id="clearSearch" type="button" aria-label="Clear search"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs font-bold px-1">
+              ✕
+            </button>
+          </div>
+
+          <!-- Desktop Theme Toggle -->
+          <button id="themeToggleDesktop" type="button" aria-label="Toggle dark mode"
+            class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer shrink-0">
+            <span id="themeIconDesktop">🌙</span>
+            <span id="themeLabelDesktop">Dark</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Pills & Summary Strip -->
+      <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+        <div id="categoryPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 shrink-0">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700">
+            <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+            Drafts: <strong id="totalCount" class="text-slate-900 dark:text-white">15</strong>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/50 border border-sky-200/80 dark:border-sky-800 text-sky-700 dark:text-sky-300">
+            <span>🖼️</span>
+            Photos: <strong id="photosLoadedCount">0</strong> / <strong id="photosExpectedCount">0</strong>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Listed: <strong id="listedCount">0</strong> / 15
+          </span>
+          <button id="toggleHideListed" type="button"
+            class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition text-slate-700 dark:text-slate-200 cursor-pointer">
+            Hide Listed
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Grid -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div id="cardsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 px-4">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 text-2xl mb-3">🔍</div>
+      <h2 class="text-lg font-bold text-slate-900 dark:text-white">No matching listings found</h2>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Try clearing your search or switching category filters.</p>
+      <button id="resetFiltersBtn" type="button"
+        class="mt-4 px-4 py-2 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-sm font-semibold hover:opacity-90 transition cursor-pointer">
+        Reset Filters
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-xs text-slate-400 dark:text-slate-500 border-t border-slate-200/70 dark:border-slate-800/70">
+    FabsChoiceGrabs – Hayward, CA · Progress &amp; custom templates are saved automatically in your browser.
+  </footer>
+
+  <!-- Template Builder Modal -->
+  <div id="templateModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-2 sm:p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="relative w-full max-w-5xl max-h-[92vh] flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="tplThumbWrap" class="w-11 h-11 rounded-xl bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 overflow-hidden shrink-0 flex items-center justify-center text-lg">
+            📦
+          </div>
+          <div class="min-w-0">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Template Builder</div>
+            <h2 id="tplItemTitle" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">Item Title</h2>
+          </div>
+        </div>
+        <button id="closeTemplateModal" type="button" aria-label="Close Template Builder"
+          class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Platform Selector Tabs -->
+      <div class="px-4 sm:px-6 pt-3 pb-0 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+        <div class="flex items-center gap-2">
+          <button id="tplTabFb" type="button"
+            class="px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition cursor-pointer border-indigo-600 text-indigo-600 dark:text-indigo-400">
+            Facebook Marketplace Template
+          </button>
+          <button id="tplTabEbay" type="button"
+            class="px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition cursor-pointer border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200">
+            eBay Template
+          </button>
+        </div>
+        <div class="flex items-center gap-2 pb-2">
+          <button id="tplResetBtn" type="button"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+            Reset to Default
+          </button>
+          <button id="tplSaveBtn" type="button"
+            class="px-3 py-1 rounded-lg text-[11px] font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition cursor-pointer">
+            Save Edits
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+        <!-- Facebook Builder Panel -->
+        <div id="tplPanelFb" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Controls -->
+          <div class="space-y-4">
+            <div>
+              <label for="fbTplTitle" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Title</label>
+              <input id="fbTplTitle" type="text"
+                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="fbTplPrice" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Price</label>
+                <input id="fbTplPrice" type="text"
+                  class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div>
+                <label for="fbTplLocation" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Pickup Location</label>
+                <input id="fbTplLocation" type="text" value="Hayward, CA"
+                  class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+            </div>
+            <div>
+              <label for="fbTplTerms" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Payment &amp; Terms</label>
+              <input id="fbTplTerms" type="text" value="Cash only. Sold as-is."
+                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="fbTplBody" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Description Body</label>
+              <textarea id="fbTplBody" rows="7"
+                class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Formatting Toggles</div>
+              <label class="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer">
+                <input id="fbToggleEmoji" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+                <span>Include emoji formatting</span>
+              </label>
+              <label class="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer">
+                <input id="fbToggleFooter" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+                <span>Include pickup / cash footer</span>
+              </label>
+              <label class="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer">
+                <input id="fbToggleCta" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+                <span>Include &quot;Message me if interested!&quot; CTA</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Live Preview -->
+          <div class="flex flex-col space-y-3">
+            <div class="flex-1 flex flex-col p-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Live Plain-Text Preview</div>
+              <pre id="fbTplPreview" class="flex-1 text-xs sm:text-[13px] font-sans whitespace-pre-wrap text-slate-800 dark:text-slate-100 leading-relaxed overflow-y-auto max-h-[380px] pr-1"></pre>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="fbCopyTitleBtn" type="button"
+                class="flex-1 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer">
+                Copy FB Title
+              </button>
+              <button id="fbCopyPriceBtn" type="button"
+                class="flex-1 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer">
+                Copy FB Price
+              </button>
+              <button id="fbCopyFullBtn" type="button"
+                class="w-full sm:w-auto px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-indigo-600 hover:opacity-90 transition cursor-pointer">
+                Copy Full FB Ad
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- eBay Builder Panel -->
+        <div id="tplPanelEbay" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Controls -->
+          <div class="space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="ebayTplTitle" class="text-xs font-bold text-slate-700 dark:text-slate-300">Title (80 char limit)</label>
+                <span id="ebayTplCharCount" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">0 / 80</span>
+              </div>
+              <input id="ebayTplTitle" type="text"
+                class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="ebayTplPrice" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Price</label>
+                <input id="ebayTplPrice" type="text"
+                  class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div>
+                <label for="ebayTplShipping" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Shipping Note</label>
+                <input id="ebayTplShipping" type="text"
+                  class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+            </div>
+            <div>
+              <label for="ebayTplCondSelect" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Condition Summary</label>
+              <select id="ebayTplCondSelect"
+                class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-2">
+                <option value="Pre-owned">Pre-owned</option>
+                <option value="Used">Used</option>
+                <option value="New with tags">New with tags</option>
+                <option value="Open box">Open box</option>
+                <option value="For parts or not working">For parts or not working</option>
+              </select>
+              <textarea id="ebayTplCondDesc" rows="3"
+                class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                placeholder="Condition description..."></textarea>
+            </div>
+            <div>
+              <label for="ebayTplBody" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Listing Description</label>
+              <textarea id="ebayTplBody" rows="4"
+                class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Preview Format</span>
+                <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-0.5 text-[11px] font-semibold">
+                  <button id="ebayFmtPlain" type="button" class="px-2.5 py-1 rounded-md bg-slate-900 text-white dark:bg-indigo-600 cursor-pointer">Clean Plain Text</button>
+                  <button id="ebayFmtHtml" type="button" class="px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300 cursor-pointer">Rich HTML Listing</button>
+                </div>
+              </div>
+              <label class="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-200 cursor-pointer">
+                <input id="ebayToggleFooter" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+                <span>Add FabsChoiceGrabs Store Footer (Ships fast from Hayward, CA!)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Live Preview -->
+          <div class="flex flex-col space-y-3">
+            <div class="flex-1 flex flex-col p-4 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Live Preview</div>
+              <pre id="ebayTplPlainPreview" class="flex-1 text-xs sm:text-[13px] font-sans whitespace-pre-wrap text-slate-800 dark:text-slate-100 leading-relaxed overflow-y-auto max-h-[380px] pr-1"></pre>
+              <div id="ebayTplHtmlPreview" class="hidden flex-1 overflow-y-auto max-h-[380px] rounded-lg bg-white text-slate-900 border border-slate-200 p-3"></div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="ebayCopyTitleBtn" type="button"
+                class="flex-1 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer">
+                Copy eBay Title
+              </button>
+              <button id="ebayCopyPlainBtn" type="button"
+                class="flex-1 px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer">
+                Copy Description (Plain)
+              </button>
+              <button id="ebayCopyHtmlBtn" type="button"
+                class="w-full sm:w-auto px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white dark:bg-indigo-600 hover:opacity-90 transition cursor-pointer">
+                Copy HTML Code
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
+    <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-sm font-semibold shadow-xl border border-slate-700/50 dark:border-indigo-400/30">
+      <svg class="w-4 h-4 text-emerald-400 dark:text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toastMessage">Copied!</span>
+    </div>
+  </div>
+
+  <!-- Full-Screen Lightbox Modal -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4">
+    <button id="lightboxClose" type="button" aria-label="Close lightbox"
+      class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white text-xl font-bold flex items-center justify-center transition cursor-pointer">
+      ✕
+    </button>
+    <div class="relative flex items-center justify-center w-full max-w-5xl max-h-[82vh]">
+      <button id="lightboxPrev" type="button" aria-label="Previous photo"
+        class="hidden absolute left-2 sm:left-4 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white text-2xl font-bold flex items-center justify-center transition cursor-pointer z-10">
+        ‹
+      </button>
+      <img id="lightboxImg" src="" alt="Full view" class="max-w-full max-h-[80vh] rounded-xl object-contain shadow-2xl border border-white/10" />
+      <button id="lightboxNext" type="button" aria-label="Next photo"
+        class="hidden absolute right-2 sm:right-4 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white text-2xl font-bold flex items-center justify-center transition cursor-pointer z-10">
+        ›
+      </button>
+    </div>
+    <div class="mt-3 text-center text-white">
+      <p id="lightboxCaption" class="text-sm font-semibold"></p>
+      <p id="lightboxCounter" class="text-xs text-slate-300 mt-0.5"></p>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // COMPLETE DATASET: ALL 15 LISTINGS WITH EXACT PHOTO FILENAMES
+    // =========================================================================
+    const LISTINGS = [
+      {
+        id: "rca-cmr300",
+        number: 1,
+        title: "RCA CMR300 VHS Camcorder w/ Hard Case & Charger",
+        category: "Vintage",
+        altCategories: ["Electronics", "Vintage"],
+        condition: "Powers On / Parts or Repair (Tape Issues)",
+        ebayPrice: "$35.00 – $55.00 + $22–$32 shipping",
+        fbPrice: "$40 cash (accept $30)",
+        shipping: "Heavy/bulky hard case — box padded around RCA briefcase via UPS Ground or USPS Ground Advantage.",
+        photos: [
+          "20261017_193945.jpg",
+          "20261017_194410.jpg",
+          "20261017_194418.jpg",
+          "20261017_194430.jpg",
+          "20261017_194441.jpg",
+          "20261017_194446.jpg",
+          "20261017_194454.jpg"
+        ],
+        ebayTitle: "Vintage 1980s RCA CMR300 Full-Size VHS Camcorder w/ Hard Case Charger Powers On",
+        ebayCategory: "Cameras & Photo > Vintage Movie & Photography > Vintage Camcorders",
+        ebaySpecifics: "Brand: RCA | Model: CMR300 | Serial: 624630187 | Media: Full-Size VHS | Origin: Made in Japan | Included: Hard Case, AC Adapter/Charger, Millennium Battery, Viewfinder, Shoulder Strap, Top Bracket",
+        ebayConditionDesc: "Powers on reliably with included AC charger/adapter. Zoom motor, lens adjustments, and buttons are responsive. Takes a full-size VHS tape, but does not record or read/playback cleanly (likely needs cleaning/belts). Included Millennium battery does not hold a charge well. Sold strictly as-is for parts, repair, or prop use.",
+        ebayDescription: "Vintage 1980s RCA CMR300 full-size VHS camcorder (Solid State MOS Image Sensor / HQ series) complete in its original black RCA hard-shell protective briefcase with molded foam, AC wall adapter/charger, Millennium battery, detachable viewfinder, red/black RCA shoulder strap, and top carry bracket. Everything pictured is included.",
+        fbTitle: "Vintage 1980s RCA CMR300 Full-Size VHS Camcorder w/ Hard Case & Charger 📹📼",
+        fbDescription: "Selling a vintage 1980s RCA CMR300 full-size VHS camcorder (Solid State MOS Image Sensor / HQ High Quality series) complete in its original black RCA hard-shell protective briefcase!\n\nWhat’s Included:\n🔹 RCA CMR300 Full-Size VHS Camcorder (Made in Japan / Serial: 624630187)\n🔹 Original RCA hard-shell locking briefcase with molded foam\n🔹 RCA AC wall power adapter / battery charger & power cord\n🔹 Millennium rechargeable battery pack\n🔹 Detachable electronic viewfinder\n🔹 Vintage padded red & black RCA shoulder strap\n🔹 Top carry bracket / attachment accessory\n\nCondition & Testing Details:\n🔹 Turns on reliably using the included charger/adapter; zoom and buttons work\n🔹 Takes a VHS tape, but does not record or read the tape well (may need cleaning)\n🔹 Included battery does not hold a charge well (best powered via wall plug)\n🔹 Sold strictly as-is for parts, repair, retro display, or prop use\n\nPrice: $40\nPickup: Hayward, CA\nCash only. Sold as-is."
+      },
+      {
+        id: "dyson-v8-animal",
+        number: 2,
+        title: "Dyson V8 Animal+ Cordless Vacuum (NEW Battery & Filter)",
+        category: "Home",
+        condition: "Pre-Owned (Refreshed w/ New Battery & Filter)",
+        ebayPrice: "$115.00 – $145.00 + $19–$25 shipping",
+        fbPrice: "$100 cash (accept $85–$90)",
+        shipping: "Pack wand separately from motor body with bubble wrap; ship via UPS Ground (single installed lithium battery pack).",
+        photos: [
+          "15494.jpg",
+          "15495.jpg",
+          "15496.jpg",
+          "15497.jpg",
+          "15498.jpg",
+          "15499.jpg"
+        ],
+        ebayTitle: "Dyson V8 Animal+ Cordless Stick Vacuum w/ NEW Battery & Filter Tested Working",
+        ebayCategory: "Home & Garden > Household Supplies & Cleaning > Vacuum Cleaners",
+        ebaySpecifics: "Brand: Dyson | Model: V8 Animal+ | Type: Cordless Stick Vacuum | Color: Purple/Iron | Updates: NEW 21.6V 7000mAh Third-Party Replacement Battery & NEW Air Filter | Included: Motor Body, Purple Wand, Direct-Drive Head, Wall Dock, Charger",
+        ebayConditionDesc: "Fully tested and working 100%. Strong suction on both normal and Max modes; motorized cleaner head spins properly. Equipped with a newly replaced third-party 21.6V lithium battery and a new washable air filter. Pre-owned cosmetic wear (normal scuffs/dust). Only pictured items included.",
+        ebayDescription: "Dyson V8 Animal+ cordless stick vacuum refreshed with a brand-new third-party high-capacity replacement battery and a brand-new air filter. Includes handheld motor body, purple extension wand, motorized direct-drive brush head, wall mount dock, and AC wall charger. Nothing else included.",
+        fbTitle: "Dyson V8 Animal+ Cordless Vacuum w/ NEW Battery & Filter - Works Great! 🧹⚡",
+        fbDescription: "Selling a Dyson V8 Animal+ cordless stick vacuum in purple/iron! Fully tested, refreshed with brand new wear parts, and ready to clean.\n\nIncludes (Only what is pictured):\n🔹 Dyson V8 Animal+ Handheld Motor Body\n🔹 Purple Extension Wand\n🔹 Motorized Direct-Drive Cleaner Brush Head\n🔹 Wall Mount Docking Station\n🔹 AC Wall Charger Power Plug\n🔹 NEW Replacement 21.6V High-Capacity Lithium Battery (Installed)\n🔹 NEW Air Filter (Installed)\n\nCondition & Details:\n🔹 Fully tested and working 100% (strong suction, add-ons work properly)\n🔹 Battery and filter are newly replaced\n🔹 Pre-owned cosmetic condition with normal scuffs, scratches, and dust\n🔹 Nothing else included\n\nPrice: $100\nPickup: Hayward, CA\nCash only. Sold as-is."
+      },
+      {
+        id: "nintendo-switch-2",
+        number: 3,
+        title: "Nintendo Switch 2 Console 256GB CIB",
+        category: "Gaming",
+        condition: "Used (Complete in Box, Tested)",
+        ebayPrice: "$439.99 + calc shipping (~$410–$450 comps)",
+        fbPrice: "$400 cash (accept $380)",
+        shipping: "UN3481 LITHIUM BATTERY MARK REQUIRED (3 cells: tablet + 2 Joy-Cons). ~5 lb boxed inside outer corrugated box via UPS Ground or USPS Ground Advantage.",
+        photos: [
+          "20261110_081141.jpg",
+          "20261110_081211.jpg"
+        ],
+        ebayTitle: "Nintendo Switch 2 Console 256GB CIB Complete in Box Joy-Con 2 Dock Cords Tested",
+        ebayCategory: "Video Games & Consoles > Video Game Consoles",
+        ebaySpecifics: "Brand: Nintendo | Model: Switch 2 (BEE-001) | Storage: 256GB | Display: 7.9\" 1080p 120Hz LCD | Included: Tablet, L/R Magnetic Joy-Con 2, Dock, Grip, Straps, AC Charger, HDMI Cable, Manuals, Inserts, Box",
+        ebayConditionDesc: "Fully inspected, tested, and factory reset. Powers on immediately, screen is bright and clean, magnetic Joy-Con 2 controllers attach securely with zero drift, dock outputs crisp 4K video to TV. Complete in original red retail box with cardboard dividers, manuals, and factory wraps. Light shelf wear on outer box.",
+        ebayDescription: "Complete Nintendo Switch 2 Console System (256GB) in its original retail box with all original parts: tablet, Joy-Con 2 (L/R), dock, grip, straps, AC power adapter & USB-C cable, Ultra High-Speed HDMI cable, manuals, inserts, and factory protective wraps.",
+        fbTitle: "Nintendo Switch 2 Console (256GB) - Complete in Box w/ All Original Parts! 🎮🔥",
+        fbDescription: "Selling a Nintendo Switch 2 console complete in the original box with all original accessories, manuals, and factory protective wraps! Fully tested, factory reset, and ready for a new owner.\n\nWhat's Included (All Original Parts):\n🔹 Nintendo Switch 2 Console Tablet (256GB storage / 7.9\" 1080p screen)\n🔹 Left & Right Magnetic Joy-Con 2 Controllers\n🔹 Nintendo Switch 2 4K TV Dock\n🔹 Joy-Con 2 Grip & Wrist Straps\n🔹 Original AC Power Adapter Charger & USB-C Cable\n🔹 Ultra High-Speed HDMI Cable\n🔹 Original Red Retail Box, Cardboard Divider Inserts, Manuals & Protective Sleeves\n\nCondition & Notes:\n🔹 Fully tested and works 100%\n🔹 Wiped and reset to factory settings\n🔹 Very clean pre-owned condition with light shelf wear on outer box corners\n\nPrice: $400\nPickup: Hayward, CA\nCash only. Sold as-is."
+      },
+      {
+        id: "lululemon-soft-jersey-xl",
+        number: 4,
+        title: "Lululemon Soft Jersey Pullover Hoodie XL NWT (LM3EXOS)",
+        category: "Apparel",
+        condition: "New With Tags ($98 MSRP)",
+        ebayPrice: "$64.99 + $6.95 shipping (or $69.99 Free)",
+        fbPrice: "$55 cash (accept $45–$50)",
+        shipping: "13–15 oz, 10x13 poly mailer, 1 lb USPS Ground Advantage.",
+        photos: [
+          "20260313_210844.jpg",
+          "20260313_210929.jpg",
+          "20260313_210947.jpg",
+          "20260313_211006.jpg",
+          "20260313_211041.jpg",
+          "20260313_211106.jpg",
+          "20260313_211151.jpg"
+        ],
+        ebayTitle: "NWT Lululemon Mens Soft Jersey Pullover Hoodie XL Heathered Navy LM3EXOS Stretch",
+        ebayCategory: "Clothing, Shoes & Accessories > Men > Men's Clothing > Activewear > Hoodies & Sweatshirts",
+        ebaySpecifics: "Brand: Lululemon | Model: Soft Jersey Pullover Hoodie | Style: LM3EXOS | Size: XL | Color: Heathered Dark Navy | Material: 88% Recycled Polyester, 12% Elastane | Measurements: Pit-to-Pit 23.5\", Sleeve 25\", Side Seam 15\"",
+        ebayConditionDesc: "Brand new, unworn Lululemon Men's Soft Jersey Pullover Hoodie with original retail hang tag attached. Clean and free from any flaws, snags, stains, or odors. Flat lay measurements are shown in the photos.",
+        ebayDescription: "Brand new with tags Lululemon Men's Soft Jersey Pullover Hoodie (Style: LM3EXOS) in Heathered Dark Navy, size XL. Brushed interior stretch jersey, moisture-wicking, kangaroo pocket with hidden phone/coin sleeves. Pit-to-pit: 23.5\", Sleeve: 25\", Side seam: 15\".",
+        fbTitle: "NWT Lululemon Men's Soft Jersey Pullover Hoodie (Size XL / Navy) - Brand New! 👕✨",
+        fbDescription: "Selling a brand new with tags (NWT) Lululemon Men's Soft Jersey Pullover Hoodie in Heathered Dark Navy, Size XL! Retails for $98 + tax.\n\nFeatures:\n🔹 Model: Lululemon Soft Jersey Pullover Hoodie (Style LM3EXOS)\n🔹 Size: Men's XL (Pit-to-pit: 23.5\" / Sleeve: 25\")\n🔹 Color: Heathered Dark Navy with contrast gray drawstring\n🔹 88% Recycled Polyester, 12% Elastane brushed stretch jersey\n\nPrice: $55\nPickup: Hayward, CA\nCash only. Sold as-is."
+      },
+      {
+        id: "vuori-meta-pants-l",
+        number: 5,
+        title: "Vuori Meta Elastic Waist Pant L Black NWT (V463)",
+        category: "Apparel",
+        condition: "New With Tags ($128 MSRP)",
+        ebayPrice: "$74.99 + $6.95 shipping (or $79.99 Free)",
+        fbPrice: "$65 cash (accept $55–$60)",
+        shipping: "13–15 oz, 10x13 poly mailer, 1 lb USPS Ground Advantage.",
+        photos: [
+          "20260313_211607.jpg",
+          "20260313_211456.jpg",
+          "20260313_211436.jpg",
+          "20260313_211415.jpg",
+          "20260313_211330.jpg",
+          "20260313_211303.jpg",
+          "20260313_211256.jpg"
+        ],
+        ebayTitle: "NWT Vuori Mens Meta Elastic Waist Pant Large Black V463 Stretch Chino 33x31",
+        ebayCategory: "Clothing, Shoes & Accessories > Men > Men's Clothing > Pants",
+        ebaySpecifics: "Brand: Vuori | Model: Meta Elastic Waist Pant | Style: V463 | Size: Large | Color: Black (BLK) | Material: 100% Polyester (VersaLife) | Measurements: Flat Waist 16.5\" (33\" unstretched), Outseam 42\" (~31\" inseam)",
+        ebayConditionDesc: "Brand new, unworn Vuori Men's Meta Elastic Waist Pants with all original retail hang tags attached ($128.00 MSRP). Clean and free from any flaws, snags, stains, or odors.",
+        ebayDescription: "Brand new with tags Vuori Men's Meta Elastic Waist Pants (Style: V463) in Black, size Large. VersaLife 4-way stretch performance knit, pull-on elastic waist w/ drawstring, 4 pockets. Flat waist: 16.5\", Outseam: 42\" (~31\" inseam).",
+        fbTitle: "NWT Vuori Men's Meta Elastic Waist Pants (Size Large / Black) - Brand New! 👖✨",
+        fbDescription: "Selling a brand new with tags (NWT) pair of Vuori Men's Meta Elastic Waist Pants in Black, Size Large! Retails for $128 + tax.\n\nFeatures:\n🔹 Model: Vuori Meta Elastic Waist Pant (Style V463)\n🔹 Size: Men's Large (Flat waist: 16.5\" unstretched / Outseam: 42\" / ~31\" inseam)\n🔹 VersaLife 4-way stretch, moisture-wicking, wrinkle-resistant fabric\n\nPrice: $65\nPickup: Hayward, CA\nCash only. Sold as-is."
+      },
+      {
+        id: "cotopaxi-teca-fleece",
+        number: 6,
+        title: "Cotopaxi Teca Fleece Full-Zip Jacket XL (Q|S Logo)",
+        category: "Apparel",
+        condition: "Pre-owned (Good Condition, Corporate Logo)",
+        ebayPrice: "$44.99 + $6.95 shipping (or $49.99 Free)",
+        fbPrice: "$45 cash (accept $35–$40)",
+        shipping: "14–16 oz, 10x13 poly mailer, 1 lb USPS Ground Advantage.",
+        photos: [
+          "20260313_211736.jpg",
+          "20260313_211833.jpg",
+          "20260313_211847.jpg",
+          "20260313_211855.jpg",
+          "20260313_211904.jpg",
+          "20260313_211914.jpg",
+          "20260313_211931.jpg",
+          "20260313_212020.jpg"
+        ],
+        ebayTitle: "Cotopaxi Teca Fleece Full Zip Jacket Mens XL Charcoal Blue Orange Stripe Logo",
+        ebayCategory: "Clothing, Shoes & Accessories > Men > Men's Clothing > Coats, Jackets & Vests",
+        ebaySpecifics: "Brand: Cotopaxi | Model: Teca Fleece Full-Zip Jacket | Size: Men's XL | Color: Charcoal w/ Blue/Orange/Teal Stripes | Logo: Small round neon-yellow Q|S emblem | Material: 100% Recycled Polyester | Pit-to-Hem: 17\", Underarm Sleeve: 20\"",
+        ebayConditionDesc: "Clean, soft, and warm Cotopaxi Teca Fleece Full-Zip Jacket in Men's XL. Light even wear, no holes, tears, stains, or odors. Note: Features a small round neon-yellow 'Q|S' corporate logo on the right chest.",
+        ebayDescription: "Authentic Cotopaxi Men's Teca Fleece Full-Zip Jacket in Charcoal Gray with royal blue, orange, and teal nylon taffeta chest stripes. Size XL. Features a small circular Q|S corporate logo on right chest. Pit-to-hem: 17\", Underarm sleeve: 20\".",
+        fbTitle: "Cotopaxi Men's Teca Fleece Full-Zip Jacket (Size XL / Charcoal & Stripes) 🦙🏔️",
+        fbDescription: "Selling an authentic Cotopaxi Men's Teca Fleece Full-Zip Jacket in Charcoal Gray with blue, orange, and teal chest stripes, Size XL!\n\nFeatures:\n🔹 Size: Men's XL (Pit-to-hem: 17\" / Underarm sleeve: 20\")\n🔹 100% Recycled Polyester fleece with two hand pockets\n🔹 Note: Has a small round yellow 'Q|S' company logo on the right chest\n\nPrice: $45\nPickup: Hayward, CA\nCash only. Sold as-is."
+      },
+      {
+        id: "sheriff-woody-doll",
+        number: 7,
+        title: "Thinkway Toys Sheriff Woody Pull-String Doll w/ Hat",
+        category: "Collectibles",
+        condition: "Used (Clean w/ Hat)",
+        ebayPrice: "$24.99 – $32.99 + shipping",
+        fbPrice: "$22 cash (accept $20–$25)",
+        shipping: "~1 lb 4 oz, wrap hat & head in bubble wrap, rigid corrugated box via USPS Ground Advantage.",
+        photos: [
+          "20260514_084513.jpg",
+          "20260514_084523.jpg",
+          "20260514_084551.jpg",
+          "20260514_084631.jpg",
+          "20260514_084640.jpg",
+          "20260514_084646.jpg",
+          "20260514_084705.jpg"
+        ],
+        ebayTitle: "Thinkway Toys Disney Pixar Toy Story Sheriff Woody Pull String Talking Doll Hat",
+        ebayCategory: "Toys & Hobbies > Action Figures & Accessories > Action Figures",
+        ebaySpecifics: "Brand: Thinkway Toys | Franchise: Disney/Pixar Toy Story | Character: Sheriff Woody | Height: Approx. 15.5\" w/ hat | Included: Removable brown cowboy hat | Tags: PA-16832(CN) / 09T-01334713",
+        ebayConditionDesc: "Clean pre-owned Thinkway Toys Disney/Pixar Sheriff Woody pull-string doll complete with original removable brown cowboy hat. Outfit is clean with no stains or tears. Plastic face, hands, holster, and boots with yellow spurs are intact with light wear. Original tush tags attached.",
+        ebayDescription: "Authentic Thinkway Toys Disney/Pixar Toy Story Sheriff Woody pull-string doll (~15.5\" tall with hat) complete with removable molded brown cowboy hat.",
+        fbTitle: "Disney Pixar Toy Story Sheriff Woody Pull-String Doll w/ Hat (Thinkway Toys) 🤠⭐",
+        fbDescription: "Selling an authentic Thinkway Toys Disney/Pixar Toy Story Sheriff Woody pull-string doll (~15.5\" tall) with his removable cowboy hat!\n\nCondition & Notes:\n🔹 Clean pre-owned condition from a smoke-free home\n🔹 Colors are bright with no rips or stains; minor normal scuffs on boots/hat\n\nPrice: $22\nPickup: Hayward, CA\nCash only. Sold as-is."
+      },
+      {
+        id: "bose-soundlink-ii",
+        number: 8,
+        title: "Bose SoundLink Bluetooth Mobile Speaker II (404600)",
+        category: "Electronics",
+        condition: "Used (Tested & Working)",
+        ebayPrice: "$59.99 + calc shipping",
+        fbPrice: "$50 cash (accept $40–$45)",
+        shipping: "~3 lb 12 oz boxed, USPS Ground Advantage / UPS Ground (1 internal battery, exempt from UN3481 domestic ground).",
+        photos: [
+          "20260508_233704.jpg",
+          "20260508_233603.jpg",
+          "20260508_233559.jpg",
+          "20260508_233550.jpg",
+          "20260508_233530.jpg"
+        ],
+        ebayTitle: "Bose SoundLink Bluetooth Mobile Speaker II 404600 Nylon Cover w/ OEM Charger",
+        ebayCategory: "Consumer Electronics > Portable Audio & Headphones > Audio Docks & Mini Speakers",
+        ebaySpecifics: "Brand: Bose | Model: SoundLink Bluetooth Mobile Speaker II (404600) | Connectivity: Bluetooth & 3.5mm AUX | Charger: Genuine Bose S024RU1700100 (17V 1A) | Cover: Integrated Dark Gray Woven Nylon Bi-Fold Cover",
+        ebayConditionDesc: "Tested and functional. Powers on cleanly, pairs via Bluetooth, plays rich audio without distortion or crackling, and all top buttons respond accurately. Light surface scuffs on silver end caps and minor edge fraying along the cloth seam. Battery charges; total runtime untested due to age.",
+        ebayDescription: "Bose SoundLink Bluetooth Mobile Speaker II (Model 404600) complete with attached dark gray folding nylon cover/stand and genuine Bose 17V AC wall power supply (S024RU1700100).",
+        fbTitle: "Bose SoundLink Bluetooth Mobile Speaker II w/ Original Charger - Tested! 🔊⚡",
+        fbDescription: "Selling a Bose SoundLink Bluetooth Mobile Speaker II (Model 404600) complete with the original Bose wall power adapter! Tested and sounds great.\n\nFeatures:\n🔹 Wireless Bluetooth + 3.5mm AUX input\n🔹 Attached folding protective cover that doubles as a stand\n🔹 Includes genuine Bose 17V AC wall charger\n\nPrice: $50\nPickup: Hayward, CA\nCash only. Sold as-is."
+      },
+      {
+        id: "timex-expedition-shock",
+        number: 9,
+        title: "Timex Expedition Shock Digital Watch 48mm (CR1620)",
+        category: "Accessories",
+        condition: "Pre-owned (Good Working Condition)",
+        ebayPrice: "$29.99 + $6.50 shipping (or $34.99 Free)",
+        fbPrice: "$22 cash (accept $18–$20)",
+        shipping: "Under 6 oz, 6x4x3 box, 4–8 oz USPS Ground Advantage.",
+        photos: [
+          "IMG_3414.HEIC",
+          "IMG_3416.HEIC",
+          "IMG_3417.HEIC",
+          "IMG_3418.HEIC",
+          "IMG_3419.HEIC",
+          "IMG_3420.HEIC",
+          "20261209_225628.jpg"
+        ],
+        ebayTitle: "Timex Expedition Shock Digital Watch 48mm Olive Green 200M WR Indiglo Negative",
+        ebayCategory: "Jewelry & Watches > Watches, Parts & Accessories > Watches > Wristwatches",
+        ebaySpecifics: "Brand: Timex | Model: Expedition Shock | Case Size: 48mm (1 7/8\") | Water Resistance: 200M | Battery: CR1620 | Display: Negative LCD w/ Working INDIGLO Backlight | Color: Olive Green / Black Bezel",
+        ebayConditionDesc: "Tested and running accurately. Digital display is crisp, all four side pushers respond properly, and INDIGLO night-light illuminates brightly. ~48mm (1 7/8\") case size, uses CR1620 battery. Light surface scuffs on black bezel, resin strap, and stainless steel caseback.",
+        ebayDescription: "Rugged Timex Expedition Shock Digital Watch (~48mm / 1 7/8\" case diameter) in olive green and black. Negative LCD display, WR200M, INDIGLO backlight, chronograph, timer, alarm. Uses CR1620 battery. Watch only.",
+        fbTitle: "Timex Expedition Shock Digital Watch (48mm / Olive Green / 200M WR / Indiglo) ⌚🌲",
+        fbDescription: "Selling a rugged Timex Expedition Shock digital outdoor watch in olive green and black! Running, keeping time, and Indiglo backlight works great.\n\nFeatures:\n🔹 Case Size: ~48mm (1 7/8\" diameter)\n🔹 200M Water Resistant, olive green & black resin case\n🔹 Negative digital display, working INDIGLO backlight\n🔹 Watch only (no box or papers)\n\nPrice: $22\nPickup: Hayward, CA\nCash only. Sold as-is."
+      },
+      {
+        id: "sony-bdp-s185",
+        number: 10,
+        title: "Sony BDP-S185 Blu-Ray/DVD Player w/ RMT-VB201U Remote",
+        category: "Electronics",
+        condition: "Used (Tested & Working)",
+        ebayPrice: "$36.99 + calc shipping",
+        fbPrice: "$30 cash (accept $25)",
+        shipping: "~3 lb 8 oz, 14x12x5 box, USPS Ground Advantage / UPS Ground. Bag remote separately.",
+        photos: [
+          "IMG_3397.HEIC",
+          "IMG_3396.HEIC",
+          "IMG_3394.HEIC",
+          "IMG_3393.HEIC",
+          "IMG_3392.HEIC"
+        ],
+        ebayTitle: "Sony BDP-S185 Blu-Ray DVD Disc Player 1080p HDMI w/ Sony Remote RMT-VB201U",
+        ebayCategory: "Consumer Electronics > TV, Video & Home Audio > DVD & Blu-ray Players",
+        ebaySpecifics: "Brand: Sony | Model: BDP-S185 (Serial: 1540430) | Remote: Genuine Sony RMT-VB201U | Outputs: HDMI, Coaxial Digital, Composite RCA | Front USB | Rear LAN Ethernet",
+        ebayConditionDesc: "Tested and working. Powers on cleanly, disc tray opens and closes smoothly, reads Blu-ray and DVD discs, outputs crisp video/audio via HDMI. Genuine Sony remote (RMT-VB201U) is responsive. Noticeable surface scratches and scuffs across the brushed-black top panel.",
+        ebayDescription: "Compact Sony BDP-S185 Blu-Ray Disc / DVD Player complete with genuine Sony RMT-VB201U remote control and attached AC power cord. Supports 1080p Full HD HDMI playback, DVD upscaling, Dolby TrueHD, DTS-HD Master Audio, front USB, and Ethernet.",
+        fbTitle: "Sony BDP-S185 Compact Blu-Ray & DVD Player w/ Sony Remote - Tested! 🎬📀",
+        fbDescription: "Selling a Sony BDP-S185 compact Blu-Ray and DVD player complete with a genuine Sony remote control (RMT-VB201U)! Tested and works great.\n\nFeatures:\n🔹 Plays Blu-ray Discs, DVDs (1080p upscaling), and CDs\n🔹 HDMI, RCA, Coaxial Digital Audio, Front USB, Ethernet LAN\n🔹 Pre-owned condition with surface scratches on top casing\n\nPrice: $30\nPickup: Hayward, CA\nCash only. Sold as-is."
+      },
+      {
+        id: "xbox-storm-breaker",
+        number: 11,
+        title: "Xbox Wireless Controller – Storm Breaker Special Edition (1914)",
+        category: "Gaming",
+        condition: "Used (Tested & Working w/ Box)",
+        ebayPrice: "$48.99 + $6.95 shipping (or $54.99 Free)",
+        fbPrice: "$45 cash (accept $38–$40)",
+        shipping: "~1 lb 2 oz boxed, USPS Ground Advantage. Omit AA batteries.",
+        photos: [
+          "20260305_214002.jpg",
+          "20260305_214049.jpg",
+          "20260305_214054.jpg",
+          "20260305_214100.jpg",
+          "20260305_214203.jpg",
+          "20260305_214231.jpg"
+        ],
+        ebayTitle: "Microsoft Xbox Wireless Controller Storm Breaker Special Edition 1914 w/ Box",
+        ebayCategory: "Video Games & Consoles > Video Game Accessories > Controllers & Attachments",
+        ebaySpecifics: "Brand: Microsoft | Model: Xbox Wireless Controller Storm Breaker Special Edition (1914) | Connectivity: Xbox Wireless, Bluetooth, USB-C | Included: Original Retail Box (AA batteries not included)",
+        ebayConditionDesc: "Tested and fully functional. Connects wirelessly and via USB-C; all face buttons, bumpers, triggers, D-pad, and thumbsticks respond accurately with zero stick drift. Clean battery compartment, intact battery door, original box.",
+        ebayDescription: "Official Microsoft Xbox Wireless Controller – Storm Breaker Special Edition (Model 1914) complete with original retail box. Compatible with Xbox Series X|S, Xbox One, Windows 10/11 PC, Android, and iOS. Tested working with zero stick drift.",
+        fbTitle: "Xbox Wireless Controller - Storm Breaker Special Edition w/ Box (Series X|S / PC) 🎮⚡",
+        fbDescription: "Selling an official Microsoft Xbox Wireless Controller – Storm Breaker Special Edition (Model 1914) with the original retail box! Tested and works great.\n\nFeatures:\n🔹 Compatible with Xbox Series X|S, Xbox One, PC, Android & iOS\n🔹 Xbox Wireless + Bluetooth & USB-C port\n🔹 Rubberized back grips, metallic hybrid D-pad, zero stick drift\n\nPrice: $45\nPickup: Hayward, CA\nCash only. Sold as-is."
+      },
+      {
+        id: "49ers-hyde-jersey",
+        number: 12,
+        title: "Nike San Francisco 49ers Carlos Hyde #28 Black Jersey M",
+        category: "Apparel",
+        condition: "Pre-owned (Good Condition)",
+        ebayPrice: "$44.99 + $6.50 shipping (or $49.99 Free)",
+        fbPrice: "$40 cash (accept $35)",
+        shipping: "11–13 oz, 12x15 poly mailer, 1 lb USPS Ground Advantage.",
+        photos: [
+          "20260801_201040.jpg",
+          "20260801_200818.jpg",
+          "20260801_200805.jpg",
+          "20260801_200800.jpg",
+          "20260801_200756.jpg",
+          "20260801_200736.jpg",
+          "20260801_200710.jpg"
+        ],
+        ebayTitle: "Nike San Francisco 49ers Carlos Hyde #28 Black Alternate Stitched Jersey Men's M",
+        ebayCategory: "Sports Mem, Cards & Fan Shop > Fan Apparel & Souvenirs > Football-NFL",
+        ebaySpecifics: "Brand: Nike | Player: Carlos Hyde #28 | Team: San Francisco 49ers | Size: Men's Medium (M) | Style: Stitched Tackle Twill | Measurements: Pit-to-Pit 21.5\", Length 30\"",
+        ebayConditionDesc: "Pre-owned Nike NFL stitched jersey in good condition. The black body fabric and breathable mesh side panels are free of rips, holes, snags, or stains. Stitched red tackle-twill numbers (#28), rear 'HYDE' nameplate, embroidered '49ERS' chest wordmark, and gold sleeve Nike Swooshes are intact and clean. Lower left jock tag shows light surface wear along the edges.",
+        ebayDescription: "Nike NFL On-Field San Francisco 49ers Carlos Hyde #28 Black Alternate Jersey in Men's Medium. Features stitched single-layer tackle-twill numbers and player nameplate, embroidered '49ERS' chest wordmark, and embroidered metallic gold Nike Swooshes on both sleeves. Pit to Pit: 21.5\", Length: 30\".",
+        fbTitle: "Nike San Francisco 49ers Carlos Hyde #28 Black Stitched Jersey (Men's Medium) 🏈❤️💛",
+        fbDescription: "Selling a Nike NFL On-Field San Francisco 49ers Carlos Hyde #28 Black Alternate jersey in Men's Medium!\n\nDetails & Measurements:\n🔹 Player: Carlos Hyde #28 (San Francisco 49ers Black / Red Alternate)\n🔹 Brand / Style: Nike NFL On-Field (Stitched Tackle Twill)\n🔹 Size: Men's Medium (Pit-to-pit: 21.5\" / Length: 30\")\n\nCondition & Notes:\n🔹 Pre-owned, good condition with no rips, stains, or snags\n🔹 Stitching is tight and crisp; minor normal edge wear on bottom jock tag\n\nPrice: $40\nPickup: Hayward, CA\nCash only. Sold as-is."
+      },
+      {
+        id: "google-chromecast-4k-sky",
+        number: 13,
+        title: "Google Chromecast with Google TV 4K HDR Sky Blue CIB",
+        category: "Electronics",
+        condition: "Used (Complete in Box, Tested)",
+        ebayPrice: "$64.99 + $6.95 shipping (or $69.99 Free)",
+        fbPrice: "$50 cash (accept $45)",
+        shipping: "12–14 oz, 8x6x4 box, 1 lb USPS Ground Advantage. Remove AAA batteries.",
+        photos: [
+          "20261208_233208.jpg",
+          "20261208_233213.jpg",
+          "20261208_233230.jpg",
+          "20261208_233255.jpg"
+        ],
+        ebayTitle: "Google Chromecast with Google TV 4K HDR Sky Blue GA01923-US Complete in Box",
+        ebayCategory: "Consumer Electronics > TV, Video & Home Audio > Internet & Media Streamers",
+        ebaySpecifics: "Brand: Google | Model: Chromecast with Google TV 4K (GA01923-US / GZRNL) | Color: Sky Blue | Resolution: 4K UHD HDR | Included: Dongle, Voice Remote, USB-C Cord, Wall Adapter, Box & Inserts",
+        ebayConditionDesc: "Tested, factory reset, and working properly. Connects to Wi-Fi smoothly, streams crisp 4K HDR video, matching Sky Blue voice remote pairs accurately. Complete in original retail box with inner dividers, remote sleeve, Google USB-C cable, and wall brick.",
+        ebayDescription: "Complete in Box Google Chromecast with Google TV (4K HDR) in Sky Blue (GA01923-US / GZRNL). Includes dongle, matching Sky Blue voice remote, Google USB-C power cable, wall adapter, and original box with inner dividers.",
+        fbTitle: "Google Chromecast with Google TV (4K HDR / Sky Blue) - Complete in Box! 📺🔵",
+        fbDescription: "Selling a Google Chromecast with Google TV (4K HDR version) in the discontinued Sky Blue color, complete in the original box with all original accessories! Tested and factory reset.\n\nPrice: $50\nPickup: Hayward, CA\nCash only. Sold as-is."
+      },
+      {
+        id: "pokemon-silver-gbc",
+        number: 14,
+        title: "Pokémon Silver Version (Game Boy Color, Authentic w/ Case)",
+        category: "Gaming",
+        condition: "Used (Authentic & Tested Working)",
+        ebayPrice: "$54.99 + shipping (or $64.99–$69.99 w/ new CR2025)",
+        fbPrice: "$50 cash",
+        shipping: "Under 4 oz, padded mailer or 6x4x2 box, USPS Ground Advantage.",
+        photos: [
+          "20261208_233502.jpg",
+          "20261208_233521.jpg",
+          "20261208_233536.jpg",
+          "20261208_233541.jpg",
+          "20261208_233611.jpg",
+          "20261208_234041.jpg"
+        ],
+        ebayTitle: "Pokemon Silver Version Game Boy Color Authentic Tested Cartridge w/ Case USA",
+        ebayCategory: "Video Games & Consoles > Video Games",
+        ebaySpecifics: "Game: Pokémon Silver Version | MPN: DMG-AAXE-USA | Board: Genuine DMG-KCDU-10 (MBC3A / DMG-AAXE-0 ROM) | Label Stamp: 34 | Included: Clear Protective Case",
+        ebayConditionDesc: "Guaranteed 100% authentic Nintendo release (DMG-AAXE-USA). Boots up immediately and plays cleanly. Opened to verify genuine DMG-KCDU-10 PCB with MBC3A chip, DMG-AAXE-0 ROM, and clean gold contact pins. Internal CR2025 save/clock battery is the original factory cell (save function unverified/may need replacement). Includes clear plastic protective case.",
+        ebayDescription: "Authentic Pokémon Silver Version (DMG-AAXE-USA) for Nintendo Game Boy Color / Game Boy. Verified genuine DMG-KCDU-10 PCB, factory '34' label stamp, clean pins, and clear protective case.",
+        fbTitle: "Authentic Pokémon Silver Version (Game Boy Color) w/ Protective Case - Tested! 🎮⚡",
+        fbDescription: "Selling an authentic copy of Pokémon Silver Version (USA release) for Nintendo Game Boy Color and original Game Boy! Tested and boots up cleanly. Verified genuine DMG-KCDU-10 board.\n\nDetails:\n🔹 Original factory save battery inside (may need fresh CR2025 for long-term saving)\n🔹 Includes clear plastic protective cartridge case\n\nPrice: $50\nPickup: Hayward, CA\nCash only. Sold as-is."
+      },
+      {
+        id: "panasonic-sl-np10",
+        number: 15,
+        title: "Panasonic SL-NP10 Portable CD Player w/ SH-CDB1 Base & SH-CDA3U Adapter",
+        category: "Electronics",
+        condition: "Pre-owned (Read Battery & Testing Notes)",
+        ebayPrice: "$269.99 – $289.99 + calc shipping",
+        fbPrice: "$220 cash (accept $180–$200)",
+        shipping: "~4 lb boxed (player+base 2 lb 7.1 oz), 10x8x6 box, USPS Ground Advantage / UPS Ground (Ni-Cd, no hazmat sticker).",
+        photos: [
+          "20261217_135923.jpg",
+          "20261217_135948.jpg",
+          "20261217_135958.jpg",
+          "20261217_140004.jpg",
+          "20261217_140035.jpg",
+          "20261217_140040.jpg",
+          "20261217_140544.jpg"
+        ],
+        ebayTitle: "Panasonic SL-NP10 Portable CD Player SH-CDB1 Base SH-CDA3U AC Adapter Tested",
+        ebayCategory: "Consumer Electronics > Portable Audio & Headphones > Personal CD Players",
+        ebaySpecifics: "Brand: Panasonic | Model: SL-NP10 (Digital FF-1) | Base: SH-CDB1 (does not hold charge) | Adapter: SH-CDA3U Dual +6V/-6V | Cable: 3.5mm-to-RCA | Weight: 2 lb 7.1 oz (player+base)",
+        ebayConditionDesc: "Tested with the included SH-CDA3U AC adapter. Powers on, the lid opens and closes, buttons work, and it reads audio CDs. Battery Note: attached SH-CDB1 does not hold a charge due to age. Pre-owned vintage condition with scuffs/scratches/wear.",
+        ebayDescription: "Up for sale is a vintage late-1980s Panasonic SL-NP10 Digital FF-1 Portable CD Player with the matching SH-CDB1 rechargeable battery base, genuine SH-CDA3U dual-voltage AC adapter, and 3.5mm-to-RCA stereo cable.\n\nTested with the included SH-CDA3U AC adapter. Powers on, the lid opens and closes, buttons work, and it reads audio CDs. Battery Note: attached SH-CDB1 does not hold a charge due to age. Pre-owned vintage condition with scuffs/scratches/wear.",
+        fbTitle: "Vintage 1988 Panasonic SL-NP10 Portable CD Player w/ SH-CDB1 Base & Adapter - Tested! 💿✨",
+        fbDescription: "Selling a vintage 1980s Panasonic SL-NP10 Digital FF-1 portable CD player with the matching SH-CDB1 rechargeable battery base and original SH-CDA3U dual-voltage AC power supply!\n\nIncludes:\n🔹 Panasonic SL-NP10 Portable CD Player (Digital FF-1)\n🔹 Attached Panasonic SH-CDB1 Rechargeable Battery Base\n🔹 Genuine Panasonic SH-CDA3U Dual-Voltage AC Power Adapter (+6V / -6V)\n🔹 3.5mm to RCA (Red/White) stereo audio cable\n\nCondition & Notes:\n🔹 Tested with the included SH-CDA3U AC adapter. Powers on, the lid opens and closes, buttons work, and it reads audio CDs.\n🔹 Battery Note: attached SH-CDB1 does not hold a charge due to age.\n🔹 Pre-owned vintage condition with scuffs/scratches/wear.\n\nPrice: $220\nPickup: Hayward, CA\nCash only. Sold as-is."
+      }
+    ];
+
+    const CATEGORIES = ["All", "Electronics", "Vintage", "Home", "Gaming", "Apparel", "Collectibles", "Accessories"];
+
+    // =========================================================================
+    // INDEXEDDB PHOTO STORAGE
+    // =========================================================================
+    const DB_NAME = "FabsChoiceGrabsPhotosDB";
+    const DB_VERSION = 1;
+    const STORE_NAME = "photos";
+    let db = null;
+    // In-memory cache: key = `${listingId}::${filename}` -> { id, listingId, filename, dataUrl }
+    const photoCache = new Map();
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          resolve(null);
+          return;
+        }
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains(STORE_NAME)) {
+            database.createObjectStore(STORE_NAME, { keyPath: "id" });
+          }
+        };
+        request.onsuccess = (e) => {
+          db = e.target.result;
+          resolve(db);
+        };
+        request.onerror = (e) => {
+          console.error("IndexedDB error:", e);
+          resolve(null);
+        };
+      });
+    }
+
+    function loadAllPhotosFromDB() {
+      return new Promise((resolve) => {
+        if (!db) { resolve(); return; }
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.getAll();
+        req.onsuccess = () => {
+          photoCache.clear();
+          (req.result || []).forEach(rec => {
+            photoCache.set(rec.id, rec);
+          });
+          resolve();
+        };
+        req.onerror = () => resolve();
+      });
+    }
+
+    function savePhotoToDB(listingId, filename, dataUrl) {
+      const id = `${listingId}::${filename}`;
+      const record = { id, listingId, filename, dataUrl };
+      photoCache.set(id, record);
+      return new Promise((resolve) => {
+        if (!db) { resolve(); return; }
+        try {
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          tx.objectStore(STORE_NAME).put(record);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch (err) {
+          resolve();
+        }
+      });
+    }
+
+    function deletePhotoFromDB(listingId, filename) {
+      const id = `${listingId}::${filename}`;
+      photoCache.delete(id);
+      return new Promise((resolve) => {
+        if (!db) { resolve(); return; }
+        try {
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          tx.objectStore(STORE_NAME).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch (err) {
+          resolve();
+        }
+      });
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Build exact filename lookup map (case-insensitive) -> listingId + canonical filename
+    const filenameLookup = new Map();
+    LISTINGS.forEach(item => {
+      item.photos.forEach(fn => {
+        filenameLookup.set(fn.toLowerCase(), { listingId: item.id, filename: fn });
+      });
+    });
+
+    // Get all photos (expected + any extra custom uploaded) for a listing
+    function getListingPhotos(item) {
+      const results = [];
+      const seen = new Set();
+      item.photos.forEach(fn => {
+        seen.add(fn.toLowerCase());
+        const rec = photoCache.get(`${item.id}::${fn}`);
+        results.push({
+          filename: fn,
+          dataUrl: rec ? rec.dataUrl : null,
+          fallbackUrl: `photos/${encodeURIComponent(fn)}`,
+          isExpected: true
+        });
+      });
+      // Append any custom-named photos added individually to this listing
+      photoCache.forEach(rec => {
+        if (rec.listingId === item.id && !seen.has(rec.filename.toLowerCase())) {
+          results.push({
+            filename: rec.filename,
+            dataUrl: rec.dataUrl,
+            fallbackUrl: null,
+            isExpected: false
+          });
+        }
+      });
+      return results;
+    }
+
+    // =========================================================================
+    // STATE & HELPERS
+    // =========================================================================
+    const SHIPPING_SPECS = {
+      "rca-cmr300": { weight: "10 – 13 lbs", dims: "20 × 15 × 10 in", service: "UPS Ground / USPS Ground Advantage", note: "Pad around hard-shell briefcase; wrap loose accessories." },
+      "dyson-v8-animal": { weight: "8 – 10 lbs", dims: "30 × 12 × 8 in", service: "UPS Ground", note: "Separate wand from motor body; 1 installed lithium battery." },
+      "nintendo-switch-2": { weight: "~5 lbs", dims: "14 × 10 × 6 in", service: "UPS Ground / USPS Ground Advantage", note: "UN3481 label required (3 lithium-ion cells: tablet + 2 Joy-Cons)." },
+      "lululemon-soft-jersey-xl": { weight: "13 – 15 oz", dims: "10 × 13 in Poly Mailer", service: "USPS Ground Advantage (1 lb tier)", note: "Fold neatly inside a clear inner poly bag." },
+      "vuori-meta-pants-l": { weight: "13 – 15 oz", dims: "10 × 13 in Poly Mailer", service: "USPS Ground Advantage (1 lb tier)", note: "Fold neatly inside a clear inner poly bag." },
+      "cotopaxi-teca-fleece": { weight: "14 – 16 oz", dims: "10 × 13 in Poly Mailer", service: "USPS Ground Advantage (1 lb tier)", note: "Compress air out of inner poly bag to keep flat." },
+      "sheriff-woody-doll": { weight: "1 lb 4 oz", dims: "14 × 8 × 6 in Box", service: "USPS Ground Advantage", note: "Bubble wrap hat brim and head so nose doesn't crush." },
+      "bose-soundlink-ii": { weight: "3 lb 12 oz", dims: "12 × 8 × 6 in Box", service: "USPS Ground Advantage / UPS Ground", note: "Power off; 1 internal battery (exempt from UN3481 domestic ground)." },
+      "timex-expedition-shock": { weight: "5 – 6 oz", dims: "6 × 4 × 3 in Box", service: "USPS Ground Advantage (4–8 oz tier)", note: "Wrap watch in bubble wrap inside rigid small box." },
+      "sony-bdp-s185": { weight: "3 lb 8 oz", dims: "14 × 12 × 5 in Box", service: "USPS Ground Advantage / UPS Ground", note: "Bag remote separately so it doesn't scratch the top casing." },
+      "xbox-storm-breaker": { weight: "1 lb 2 oz", dims: "9 × 7 × 4 in Outer Box", service: "USPS Ground Advantage", note: "Pad thumbsticks inside retail box; omit AA batteries." },
+      "49ers-hyde-jersey": { weight: "11 – 13 oz", dims: "12 × 15 in Poly Mailer", service: "USPS Ground Advantage (1 lb tier)", note: "Fold flat to avoid hard creases across stitched twill numbers." },
+      "google-chromecast-4k-sky": { weight: "12 – 14 oz", dims: "8 × 6 × 4 in Box", service: "USPS Ground Advantage (1 lb tier)", note: "Remove AAA batteries from remote before shipping." },
+      "pokemon-silver-gbc": { weight: "3 – 4 oz", dims: "6 × 4 × 2 in Box / Padded Mailer", service: "USPS Ground Advantage (4 oz tier)", note: "Ship inside clear protective case wrapped in bubble wrap." },
+      "panasonic-sl-np10": { weight: "~4 lbs", dims: "10 × 8 × 6 in Box", service: "USPS Ground Advantage / UPS Ground", note: "Player + base weigh 2 lb 7.1 oz; Ni-Cd cells (no hazmat sticker)." }
+    };
+
+    let activeCategory = "All";
+    let searchQuery = "";
+    let hideListed = false;
+    let listedMap = {};
+    let activeTabs = {};
+
+    try {
+      const saved = localStorage.getItem("fabschoicegrabs_listed_v2");
+      if (saved) listedMap = JSON.parse(saved);
+    } catch (e) { listedMap = {}; }
+
+    LISTINGS.forEach(item => { activeTabs[item.id] = "fb"; });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getCategoryBadgeClasses(cat) {
+      switch (cat) {
+        case "Electronics": return "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800";
+        case "Vintage": return "bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-950/60 dark:text-orange-300 dark:border-orange-800";
+        case "Home": return "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800";
+        case "Apparel": return "bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/60 dark:text-violet-300 dark:border-violet-800";
+        case "Gaming": return "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800";
+        case "Collectibles": return "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800";
+        case "Accessories": return "bg-lime-50 text-lime-700 border-lime-200 dark:bg-lime-950/60 dark:text-lime-300 dark:border-lime-800";
+        default: return "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700";
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMessage").textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-3");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-3");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2100);
+    }
+
+    function copyText(text, label) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.top = "-9999px";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      textarea.setSelectionRange(0, textarea.value.length);
+      try {
+        document.execCommand("copy");
+        showToast(label || "Copied!");
+      } catch (err) {
+        showToast("Copy failed – select manually");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // =========================================================================
+    // LIGHTBOX MODAL LOGIC
+    // =========================================================================
+    let lightboxPhotos = []; // [{ filename, dataUrl, title }]
+    let lightboxIndex = 0;
+
+    function openLightbox(listingId, startFilename) {
+      const item = LISTINGS.find(i => i.id === listingId);
+      if (!item) return;
+      const loaded = getListingPhotos(item).filter(p => p.dataUrl || p.fallbackUrl);
+      if (loaded.length === 0) return;
+      lightboxPhotos = loaded.map(p => ({ ...p, title: item.title }));
+      const idx = lightboxPhotos.findIndex(p => p.filename === startFilename);
+      lightboxIndex = idx >= 0 ? idx : 0;
+      updateLightboxView();
+      document.getElementById("lightboxModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function updateLightboxView() {
+      const p = lightboxPhotos[lightboxIndex];
+      if (!p) return;
+      document.getElementById("lightboxImg").src = p.dataUrl || p.fallbackUrl || "";
+      document.getElementById("lightboxCaption").textContent = `${p.title} — ${p.filename}`;
+      document.getElementById("lightboxCounter").textContent = `Photo ${lightboxIndex + 1} of ${lightboxPhotos.length}`;
+      const showNav = lightboxPhotos.length > 1;
+      document.getElementById("lightboxPrev").classList.toggle("hidden", !showNav);
+      document.getElementById("lightboxNext").classList.toggle("hidden", !showNav);
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightboxModal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+    document.getElementById("lightboxModal").addEventListener("click", (e) => {
+      if (e.target.id === "lightboxModal") closeLightbox();
+    });
+    document.getElementById("lightboxPrev").addEventListener("click", (e) => {
+      e.stopPropagation();
+      lightboxIndex = (lightboxIndex - 1 + lightboxPhotos.length) % lightboxPhotos.length;
+      updateLightboxView();
+    });
+    document.getElementById("lightboxNext").addEventListener("click", (e) => {
+      e.stopPropagation();
+      lightboxIndex = (lightboxIndex + 1) % lightboxPhotos.length;
+      updateLightboxView();
+    });
+    document.addEventListener("keydown", (e) => {
+      const isOpen = !document.getElementById("lightboxModal").classList.contains("hidden");
+      if (!isOpen) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft" && lightboxPhotos.length > 1) {
+        lightboxIndex = (lightboxIndex - 1 + lightboxPhotos.length) % lightboxPhotos.length;
+        updateLightboxView();
+      }
+      if (e.key === "ArrowRight" && lightboxPhotos.length > 1) {
+        lightboxIndex = (lightboxIndex + 1) % lightboxPhotos.length;
+        updateLightboxView();
+      }
+    });
+
+    // =========================================================================
+    // RENDER FUNCTIONS
+    // =========================================================================
+    function renderCategoryPills() {
+      const container = document.getElementById("categoryPills");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const count = cat === "All"
+          ? LISTINGS.length
+          : LISTINGS.filter(i => i.category === cat || (i.altCategories && i.altCategories.includes(cat))).length;
+        const isActive = activeCategory === cat;
+        return `
+          <button type="button" data-category="${cat}"
+            class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
+              isActive
+                ? "bg-slate-900 text-white border-slate-900 dark:bg-indigo-600 dark:border-indigo-500 shadow-sm"
+                : "bg-white text-slate-600 border-slate-200 hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 dark:hover:bg-slate-700"
+            }">
+            ${cat}
+            <span class="px-1.5 rounded-full text-[10px] ${
+              isActive ? "bg-white/20 text-white" : "bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-300"
+            }">${count}</span>
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.getAttribute("data-category");
+          renderCategoryPills();
+          renderCards();
+        });
+      });
+    }
+
+    function updateCounts() {
+      const listedTotal = LISTINGS.filter(item => !!listedMap[item.id]).length;
+      let expectedTotal = 0;
+      LISTINGS.forEach(item => { expectedTotal += item.photos.length; });
+      document.getElementById("totalCount").textContent = LISTINGS.length;
+      document.getElementById("listedCount").textContent = listedTotal;
+      document.getElementById("photosExpectedCount").textContent = expectedTotal;
+      document.getElementById("photosLoadedCount").textContent = photoCache.size;
+    }
+
+    function buildPhotoStripHtml(item) {
+      const photos = getListingPhotos(item);
+      const loadedCount = photos.filter(p => p.dataUrl).length;
+
+      const slotsHtml = photos.map(p => {
+        const imgSrc = p.dataUrl || p.fallbackUrl;
+        if (p.dataUrl) {
+          return `
+            <div class="relative shrink-0 w-24 h-24 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 group">
+              <img src="${p.dataUrl}" alt="${escapeHtml(p.filename)}"
+                data-open-lightbox="${item.id}" data-filename="${escapeHtml(p.filename)}"
+                class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition-transform duration-200" />
+              <button type="button" data-delete-photo="${item.id}" data-filename="${escapeHtml(p.filename)}"
+                title="Remove photo"
+                class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/70 hover:bg-rose-600 text-white text-[11px] font-bold flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition cursor-pointer">
+                ×
+              </button>
+              <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/75 to-transparent px-1 py-0.5 pointer-events-none">
+                <p class="text-[9px] text-white/95 truncate font-medium">${escapeHtml(p.filename)}</p>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="relative shrink-0 w-24 h-24 rounded-xl overflow-hidden border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 flex flex-col items-center justify-center p-1.5 text-center select-none group">
+            <img src="${imgSrc}" alt="${escapeHtml(p.filename)}"
+              data-open-lightbox="${item.id}" data-filename="${escapeHtml(p.filename)}"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              class="absolute inset-0 w-full h-full object-cover cursor-pointer group-hover:scale-105 transition-transform duration-200" />
+            <div style="display:none" class="flex-col items-center justify-center w-full h-full">
+              <span class="text-lg opacity-60">🖼️</span>
+              <span class="text-[9px] font-mono text-slate-500 dark:text-slate-400 break-all leading-tight mt-1 line-clamp-2">${escapeHtml(p.filename)}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="p-3 sm:px-5 bg-slate-50/80 dark:bg-slate-900/60 border-b border-slate-100 dark:border-slate-800/80 transition"
+          data-dropzone="${item.id}">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+              <span>Photos</span>
+              <span class="px-1.5 py-0.5 rounded-md ${loadedCount >= item.photos.length ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-slate-200/80 text-slate-600 dark:bg-slate-800 dark:text-slate-400'}">
+                ${loadedCount} / ${item.photos.length} loaded
+              </span>
+              <span class="hidden sm:inline text-[10px] font-normal text-slate-400">· Drag &amp; drop images here</span>
+            </div>
+            <input type="file" multiple accept="image/*" class="hidden" data-card-file-input="${item.id}" />
+            <button type="button" data-add-photo-btn="${item.id}"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-700 dark:hover:bg-indigo-950/50 transition cursor-pointer shrink-0">
+              + Add Photos
+            </button>
+          </div>
+          <div class="flex items-center gap-2 overflow-x-auto pb-1">
+            ${slotsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function buildCardHtml(item) {
+      const isListed = !!listedMap[item.id];
+      const currentTab = activeTabs[item.id] || "fb";
+
+      let tabContentHtml = "";
+      if (currentTab === "fb") {
+        tabContentHtml = `
+          <div class="space-y-3">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Facebook Marketplace Title</div>
+              <p class="text-sm font-semibold text-slate-900 dark:text-white leading-snug">${escapeHtml(item.fbTitle)}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Facebook Description (Plain Text)</div>
+              <pre class="text-xs sm:text-[13px] font-sans whitespace-pre-wrap text-slate-700 dark:text-slate-200 leading-relaxed max-h-56 overflow-y-auto pr-1">${escapeHtml(item.fbDescription)}</pre>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" data-action="copy-fb-title" data-id="${item.id}"
+                class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer">
+                Copy Title
+              </button>
+              <button type="button" data-action="copy-fb-price" data-id="${item.id}"
+                class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer">
+                Copy Price
+              </button>
+              <button type="button" data-action="copy-fb-desc" data-id="${item.id}"
+                class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer">
+                Copy Description
+              </button>
+              <button type="button" data-action="copy-fb-full" data-id="${item.id}"
+                class="sm:ml-auto px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-indigo-600 hover:opacity-90 transition shadow-sm cursor-pointer">
+                Copy Full Ad
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (currentTab === "ebay") {
+        tabContentHtml = `
+          <div class="space-y-3">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">eBay Title</span>
+                <span class="text-[11px] font-medium ${item.ebayTitle.length <= 80 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}">${item.ebayTitle.length} / 80 chars</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-900 dark:text-white leading-snug">${escapeHtml(item.ebayTitle)}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Item Specifics</div>
+              <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(item.ebaySpecifics)}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Condition Description</div>
+              <p class="text-xs sm:text-[13px] text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHtml(item.ebayConditionDesc)}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Listing Description</div>
+              <pre class="text-xs sm:text-[13px] font-sans whitespace-pre-wrap text-slate-700 dark:text-slate-200 leading-relaxed max-h-48 overflow-y-auto pr-1">${escapeHtml(item.ebayDescription)}</pre>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" data-action="copy-ebay-title" data-id="${item.id}"
+                class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer">
+                Copy Title
+              </button>
+              <button type="button" data-action="copy-ebay-specifics" data-id="${item.id}"
+                class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer">
+                Copy Specifics
+              </button>
+              <button type="button" data-action="copy-ebay-desc" data-id="${item.id}"
+                class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer">
+                Copy Description
+              </button>
+              <button type="button" data-action="copy-ebay-full" data-id="${item.id}"
+                class="sm:ml-auto px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-indigo-600 hover:opacity-90 transition shadow-sm cursor-pointer">
+                Copy Full Ad
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        const shipSpec = SHIPPING_SPECS[item.id] || { weight: "TBD", dims: "TBD", service: "USPS Ground Advantage", note: "" };
+        tabContentHtml = `
+          <div class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">eBay BIN Target</div>
+                <p class="text-sm font-bold text-indigo-700 dark:text-indigo-300">${escapeHtml(item.ebayPrice)}</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">FB Cash Target (Hayward)</div>
+                <p class="text-sm font-bold text-emerald-700 dark:text-emerald-300">${escapeHtml(item.fbPrice)}</p>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/70">
+              <div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">
+                <span>📦</span>
+                <span>Shipping Dimensions &amp; Weight Recommendations</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                <div class="p-2 rounded-lg bg-white/90 dark:bg-slate-900/70 border border-indigo-100 dark:border-indigo-900/60">
+                  <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Est. Weight</div>
+                  <div class="font-bold text-slate-900 dark:text-white mt-0.5">${escapeHtml(shipSpec.weight)}</div>
+                </div>
+                <div class="p-2 rounded-lg bg-white/90 dark:bg-slate-900/70 border border-indigo-100 dark:border-indigo-900/60">
+                  <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Package Size</div>
+                  <div class="font-bold text-slate-900 dark:text-white mt-0.5">${escapeHtml(shipSpec.dims)}</div>
+                </div>
+                <div class="p-2 rounded-lg bg-white/90 dark:bg-slate-900/70 border border-indigo-100 dark:border-indigo-900/60">
+                  <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Rec. Service</div>
+                  <div class="font-bold text-slate-900 dark:text-white mt-0.5">${escapeHtml(shipSpec.service)}</div>
+                </div>
+              </div>
+              ${shipSpec.note ? `<p class="text-[11px] text-slate-600 dark:text-slate-300 mt-2 leading-relaxed"><strong>Packing Tip:</strong> ${escapeHtml(shipSpec.note)}</p>` : ""}
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Shipping &amp; Checklist Notes</div>
+              <p class="text-xs sm:text-[13px] font-medium text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHtml(item.shipping)}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Expected Photo Filenames (${item.photos.length})</div>
+              <p class="text-[11px] font-mono text-slate-600 dark:text-slate-300 break-words leading-relaxed">${escapeHtml(item.photos.join(", "))}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <article data-card-id="${item.id}"
+          class="relative flex flex-col rounded-2xl border bg-white dark:bg-slate-900 shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden ${
+            isListed
+              ? "border-emerald-300/80 dark:border-emerald-800/80 opacity-80"
+              : "border-slate-200 dark:border-slate-800"
+          }">
+          ${isListed ? `
+            <div class="absolute top-2.5 right-3 z-10 pointer-events-none">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-600 text-white shadow-sm">
+                ✓ Listed
+              </span>
+            </div>
+          ` : ""}
+
+          <!-- Photo Gallery Strip -->
+          ${buildPhotoStripHtml(item)}
+
+          <!-- Card Header -->
+          <div data-open-template="${item.id}" class="p-4 sm:p-5 pb-3 border-b border-slate-100 dark:border-slate-800/80 cursor-pointer hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+            <div class="flex flex-wrap items-center gap-2 mb-2 pr-16">
+              <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-slate-100 dark:bg-slate-800 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                ${item.number}
+              </span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border ${getCategoryBadgeClasses(item.category)}">
+                ${escapeHtml(item.category)}
+              </span>
+              <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                ${escapeHtml(item.condition)}
+              </span>
+            </div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug mb-2.5">
+              ${escapeHtml(item.title)}
+            </h2>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200/70 dark:bg-indigo-950/60 dark:text-indigo-200 dark:border-indigo-800/70 font-semibold">
+                <span class="text-[10px] uppercase tracking-wider text-indigo-600 dark:text-indigo-400">eBay:</span> ${escapeHtml(item.ebayPrice)}
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200/70 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800/70 font-semibold">
+                <span class="text-[10px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400">FB Cash:</span> ${escapeHtml(item.fbPrice)}
+              </span>
+            </div>
+          </div>
+
+          <!-- Interactive Tabs -->
+          <div class="px-4 sm:px-5 pt-2 flex items-center gap-1 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/40 dark:bg-slate-900/40 overflow-x-auto no-scrollbar">
+            <button type="button" data-tab="fb" data-id="${item.id}"
+              class="px-3 py-2 text-xs font-semibold border-b-2 transition whitespace-nowrap cursor-pointer ${
+                currentTab === "fb"
+                  ? "border-slate-900 text-slate-900 dark:border-indigo-400 dark:text-indigo-300"
+                  : "border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+              }">
+              Facebook Marketplace
+            </button>
+            <button type="button" data-tab="ebay" data-id="${item.id}"
+              class="px-3 py-2 text-xs font-semibold border-b-2 transition whitespace-nowrap cursor-pointer ${
+                currentTab === "ebay"
+                  ? "border-slate-900 text-slate-900 dark:border-indigo-400 dark:text-indigo-300"
+                  : "border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+              }">
+              eBay Specialist
+            </button>
+            <button type="button" data-tab="specs" data-id="${item.id}"
+              class="px-3 py-2 text-xs font-semibold border-b-2 transition whitespace-nowrap cursor-pointer ${
+                currentTab === "specs"
+                  ? "border-slate-900 text-slate-900 dark:border-indigo-400 dark:text-indigo-300"
+                  : "border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
+              }">
+              Shipping &amp; Photos
+          <!-- Card Footer: Mark as Listed -->
+          <div class="px-4 sm:px-5 py-3 bg-slate-50/80 dark:bg-slate-800/40 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer select-none">
+              <input type="checkbox" data-toggle-listed="${item.id}" ${isListed ? "checked" : ""}
+                class="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
+              <span>Mark as Listed</span>
+            </label>
+            <div class="flex items-center gap-2">
+              <button type="button" data-open-template="${item.id}"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-sm cursor-pointer">
+                Make Template
+              </button>
+              <span class="text-[11px] text-slate-400 dark:text-slate-500">Draft #${item.number}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cardsGrid");
+      const emptyState = document.getElementById("emptyState");
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = LISTINGS.filter(item => {
+        if (activeCategory !== "All" && item.category !== activeCategory && !(item.altCategories && item.altCategories.includes(activeCategory))) {
+          return false;
+        }
+        if (hideListed && listedMap[item.id]) return false;
+        if (!q) return true;
+        const haystack = [
+          item.title, item.category, item.condition, item.ebayTitle, item.fbTitle,
+          item.ebayPrice, item.fbPrice, item.shipping, item.ebaySpecifics,
+          item.ebayDescription, item.fbDescription, item.photos.join(" ")
+        ].join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+      } else {
+        emptyState.classList.add("hidden");
+        grid.innerHTML = filtered.map(buildCardHtml).join("");
+      }
+
+      bindCardEvents();
+      updateCounts();
+    }
+
+    // Handle adding files to a specific card
+    async function addFilesToCard(listingId, fileList) {
+      const files = Array.from(fileList || []).filter(f => f.type.startsWith("image/") || /\.(heic|heif|jpg|jpeg|png|webp|gif)$/i.test(f.name));
+      if (files.length === 0) return;
+      let added = 0;
+      for (const file of files) {
+        try {
+          const dataUrl = await fileToDataUrl(file);
+          await savePhotoToDB(listingId, file.name, dataUrl);
+          added++;
+        } catch (err) {
+          console.error("Failed reading file:", file.name, err);
+        }
+      }
+      if (added > 0) {
+        showToast(`Added ${added} photo${added > 1 ? "s" : ""} to card!`);
+        renderCards();
+      }
+    }
+
+    function bindCardEvents() {
+      // Tab switch
+      document.querySelectorAll("[data-tab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeTabs[btn.getAttribute("data-id")] = btn.getAttribute("data-tab");
+          renderCards();
+        });
+      });
+
+      // Mark as Listed
+      document.querySelectorAll("[data-toggle-listed]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const id = cb.getAttribute("data-toggle-listed");
+          listedMap[id] = cb.checked;
+          try {
+            localStorage.setItem("fabschoicegrabs_listed_v2", JSON.stringify(listedMap));
+          } catch (e) {}
+          showToast(cb.checked ? "Marked as Listed!" : "Moved back to active drafts");
+          renderCards();
+        });
+      });
+
+      // Add Photos button per card
+      document.querySelectorAll("[data-add-photo-btn]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-add-photo-btn");
+          const input = document.querySelector(`[data-card-file-input="${id}"]`);
+          if (input) input.click();
+        });
+      });
+
+      document.querySelectorAll("[data-card-file-input]").forEach(input => {
+        input.addEventListener("change", async () => {
+          const id = input.getAttribute("data-card-file-input");
+          await addFilesToCard(id, input.files);
+          input.value = "";
+        });
+      });
+
+      // Drag and drop zones
+      document.querySelectorAll("[data-dropzone]").forEach(zone => {
+        const id = zone.getAttribute("data-dropzone");
+        zone.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          zone.classList.add("drop-active");
+        });
+        zone.addEventListener("dragleave", () => {
+          zone.classList.remove("drop-active");
+        });
+        zone.addEventListener("drop", async (e) => {
+          e.preventDefault();
+          zone.classList.remove("drop-active");
+          if (e.dataTransfer && e.dataTransfer.files) {
+            await addFilesToCard(id, e.dataTransfer.files);
+          }
+        });
+      });
+
+      // Open Lightbox
+      document.querySelectorAll("[data-open-lightbox]").forEach(img => {
+        img.addEventListener("click", () => {
+          openLightbox(img.getAttribute("data-open-lightbox"), img.getAttribute("data-filename"));
+        });
+      });
+
+      // Delete photo
+      document.querySelectorAll("[data-delete-photo]").forEach(btn => {
+        btn.addEventListener("click", async (e) => {
+          e.stopPropagation();
+          const id = btn.getAttribute("data-delete-photo");
+          const filename = btn.getAttribute("data-filename");
+          await deletePhotoFromDB(id, filename);
+          showToast(`Removed ${filename}`);
+          renderCards();
+        });
+      });
+
+      // Copy buttons
+      document.querySelectorAll("[data-action]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = btn.getAttribute("data-id");
+          const action = btn.getAttribute("data-action");
+          const item = LISTINGS.find(i => i.id === id);
+          if (!item) return;
+
+          if (action === "copy-fb-title") copyText(item.fbTitle, "Copied FB Title!");
+          else if (action === "copy-fb-price") copyText(item.fbPrice, "Copied Price!");
+          else if (action === "copy-fb-desc") copyText(item.fbDescription, "Copied FB Description!");
+          else if (action === "copy-fb-full") copyText(`Title: ${item.fbTitle}\n\nDescription:\n${item.fbDescription}`, "Copied Full FB Ad!");
+          else if (action === "copy-ebay-title") copyText(item.ebayTitle, "Copied eBay Title!");
+          else if (action === "copy-ebay-specifics") copyText(item.ebaySpecifics, "Copied Item Specifics!");
+          else if (action === "copy-ebay-desc") copyText(`Condition Description:\n${item.ebayConditionDesc}\n\nDescription:\n${item.ebayDescription}`, "Copied eBay Description!");
+          else if (action === "copy-ebay-full") {
+            const full = [
+              `Title: ${item.ebayTitle}`,
+              `Category: ${item.ebayCategory}`,
+              `Condition: ${item.condition}`,
+              `Price: ${item.ebayPrice}`,
+              `Item Specifics: ${item.ebaySpecifics}`,
+              ``,
+              `Condition Description:`,
+              item.ebayConditionDesc,
+              ``,
+              `Description:`,
+              item.ebayDescription
+            ].join("\n");
+            copyText(full, "Copied Full eBay Ad!");
+          }
+        });
+      });
+
+      // Open Template Builder Modal
+      document.querySelectorAll("[data-open-template]").forEach(el => {
+        el.addEventListener("click", (e) => {
+          if (e.target.closest("button[data-action]") || e.target.closest("input[type='checkbox']")) return;
+          const id = el.getAttribute("data-open-template");
+          openTemplateModal(id);
+        });
+      });
+    }
+
+    // Template Builder Modal Logic
+    const TPL_STORAGE_KEY = "fabschoicegrabs_custom_templates";
+    let customTemplates = {};
+    try {
+      const savedTpls = localStorage.getItem(TPL_STORAGE_KEY);
+      if (savedTpls) customTemplates = JSON.parse(savedTpls);
+    } catch (e) {
+      customTemplates = {};
+    }
+
+    let currentTplItem = null;
+    let currentTplTab = "fb";
+    let currentEbayFmt = "plain";
+
+    const templateModal = document.getElementById("templateModal");
+    const tplTabFb = document.getElementById("tplTabFb");
+    const tplTabEbay = document.getElementById("tplTabEbay");
+    const tplPanelFb = document.getElementById("tplPanelFb");
+    const tplPanelEbay = document.getElementById("tplPanelEbay");
+
+    function stripEmojis(str) {
+      return String(str).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").replace(/  +/g, " ").trim();
+    }
+
+    function getDefaultTplData(item) {
+      return {
+        fbTitle: item.fbTitle,
+        fbPrice: item.fbPrice,
+        fbLocation: "Hayward, CA",
+        fbTerms: "Cash only. Sold as-is.",
+        fbBody: item.fbDescription,
+        fbEmoji: true,
+        fbFooter: true,
+        fbCta: true,
+        ebayTitle: item.ebayTitle,
+        ebayPrice: item.ebayPrice,
+        ebayShipping: item.shipping,
+        ebayCondSelect: item.condition.toLowerCase().includes("new with tags")
+          ? "New with tags"
+          : item.condition.toLowerCase().includes("parts")
+          ? "For parts or not working"
+          : item.condition.toLowerCase().includes("open box")
+          ? "Open box"
+          : item.condition.toLowerCase().includes("used")
+          ? "Used"
+          : "Pre-owned",
+        ebayCondDesc: item.ebayConditionDesc,
+        ebayBody: item.ebayDescription,
+        ebayFooter: true
+      };
+    }
+
+    function switchTplTab(tab) {
+      currentTplTab = tab;
+      const isFb = tab === "fb";
+      tplPanelFb.classList.toggle("hidden", !isFb);
+      tplPanelEbay.classList.toggle("hidden", isFb);
+      tplTabFb.classList.toggle("border-indigo-600", isFb);
+      tplTabFb.classList.toggle("text-indigo-600", isFb);
+      tplTabFb.classList.toggle("dark:text-indigo-400", isFb);
+      tplTabFb.classList.toggle("border-transparent", !isFb);
+      tplTabFb.classList.toggle("text-slate-500", !isFb);
+
+      tplTabEbay.classList.toggle("border-indigo-600", !isFb);
+      tplTabEbay.classList.toggle("text-indigo-600", !isFb);
+      tplTabEbay.classList.toggle("dark:text-indigo-400", !isFb);
+      tplTabEbay.classList.toggle("border-transparent", isFb);
+      tplTabEbay.classList.toggle("text-slate-500", isFb);
+    }
+
+    function buildFbAdText() {
+      const useEmoji = document.getElementById("fbToggleEmoji").checked;
+      const useFooter = document.getElementById("fbToggleFooter").checked;
+      const useCta = document.getElementById("fbToggleCta").checked;
+
+      let title = document.getElementById("fbTplTitle").value.trim();
+      let body = document.getElementById("fbTplBody").value.trim();
+      const price = document.getElementById("fbTplPrice").value.trim();
+      const loc = document.getElementById("fbTplLocation").value.trim() || "Hayward, CA";
+      const terms = document.getElementById("fbTplTerms").value.trim() || "Cash only. Sold as-is.";
+
+      if (!useEmoji) {
+        title = stripEmojis(title);
+        body = stripEmojis(body);
+      }
+
+      const parts = [];
+      parts.push(title);
+      parts.push("");
+      parts.push(body);
+      if (useFooter) {
+        parts.push("");
+        parts.push(`Price: ${price}`);
+        parts.push(`Pickup: ${loc}`);
+        parts.push(terms);
+      }
+      if (useCta) {
+        parts.push("");
+        parts.push("Message me if interested!");
+      }
+      return { title, price, full: parts.join("\n") };
+    }
+
+    function buildEbayOutputs() {
+      const title = document.getElementById("ebayTplTitle").value.trim();
+      const price = document.getElementById("ebayTplPrice").value.trim();
+      const shipping = document.getElementById("ebayTplShipping").value.trim();
+      const condLabel = document.getElementById("ebayTplCondSelect").value;
+      const condDesc = document.getElementById("ebayTplCondDesc").value.trim();
+      const body = document.getElementById("ebayTplBody").value.trim();
+      const useFooter = document.getElementById("ebayToggleFooter").checked;
+
+      const footerPlain = useFooter ? "\n\n---\nFabsChoiceGrabs Store · Ships fast from Hayward, CA!" : "";
+      const plain = [
+        `Title: ${title}`,
+        `Condition: ${condLabel}`,
+        `Price: ${price}`,
+        `Shipping: ${shipping}`,
+        ``,
+        `Condition Description:`,
+        condDesc,
+        ``,
+        `Description:`,
+        body + footerPlain
+      ].join("\n");
+
+      const footerHtml = useFooter
+        ? `<div style="margin-top:16px;padding:12px 16px;background:#f8fafc;border-top:2px solid #4f46e5;border-radius:8px;font-size:13px;color:#334155;"><strong>FabsChoiceGrabs Store</strong> &middot; Ships fast from Hayward, CA!</div>`
+        : "";
+
+      const html = `<div style="font-family:Inter,Arial,sans-serif;max-width:760px;margin:0 auto;color:#0f172a;line-height:1.55;">
+  <div style="background:#0f172a;color:#ffffff;padding:14px 18px;border-radius:10px 10px 0 0;">
+    <h1 style="margin:0;font-size:18px;font-weight:700;">${escapeHtml(title)}</h1>
+  </div>
+  <div style="border:1px solid #e2e8f0;border-top:none;padding:16px 18px;border-radius:0 0 10px 10px;background:#ffffff;">
+    <table style="width:100%;border-collapse:collapse;margin-bottom:14px;font-size:13px;">
+      <tr>
+        <td style="padding:8px 10px;background:#f1f5f9;font-weight:700;width:130px;border:1px solid #e2e8f0;">Condition</td>
+        <td style="padding:8px 10px;border:1px solid #e2e8f0;">${escapeHtml(condLabel)}</td>
+      </tr>
+      <tr>
+        <td style="padding:8px 10px;background:#f1f5f9;font-weight:700;border:1px solid #e2e8f0;">Price</td>
+        <td style="padding:8px 10px;border:1px solid #e2e8f0;">${escapeHtml(price)}</td>
+      </tr>
+      <tr>
+        <td style="padding:8px 10px;background:#f1f5f9;font-weight:700;border:1px solid #e2e8f0;">Shipping</td>
+        <td style="padding:8px 10px;border:1px solid #e2e8f0;">${escapeHtml(shipping)}</td>
+      </tr>
+    </table>
+    <h2 style="font-size:14px;font-weight:700;margin:12px 0 6px;color:#1e293b;">Condition Details</h2>
+    <p style="margin:0 0 12px;font-size:13px;color:#334155;">${escapeHtml(condDesc).replace(/\n/g, "<br/>")}</p>
+    <h2 style="font-size:14px;font-weight:700;margin:12px 0 6px;color:#1e293b;">Item Description</h2>
+    <p style="margin:0;font-size:13px;color:#334155;">${escapeHtml(body).replace(/\n/g, "<br/>")}</p>
+    ${footerHtml}
+  </div>
+</div>`;
+
+      return { title, plain, html };
+    }
+
+    function updateTplPreviews() {
+      const fb = buildFbAdText();
+      document.getElementById("fbTplPreview").textContent = fb.full;
+
+      const ebay = buildEbayOutputs();
+      const charCountEl = document.getElementById("ebayTplCharCount");
+      charCountEl.textContent = `${ebay.title.length} / 80`;
+      charCountEl.className = ebay.title.length <= 80
+        ? "text-[11px] font-bold text-emerald-600 dark:text-emerald-400"
+        : "text-[11px] font-bold text-rose-500";
+
+      const plainEl = document.getElementById("ebayTplPlainPreview");
+      const htmlEl = document.getElementById("ebayTplHtmlPreview");
+      plainEl.textContent = ebay.plain;
+      htmlEl.innerHTML = ebay.html;
+      plainEl.classList.toggle("hidden", currentEbayFmt !== "plain");
+      htmlEl.classList.toggle("hidden", currentEbayFmt !== "html");
+    }
+
+    function openTemplateModal(itemId) {
+      const item = LISTINGS.find(i => i.id === itemId);
+      if (!item) return;
+      currentTplItem = item;
+      const data = Object.assign(getDefaultTplData(item), customTemplates[item.id] || {});
+
+      document.getElementById("tplItemTitle").textContent = item.title;
+      document.getElementById("fbTplTitle").value = data.fbTitle;
+      document.getElementById("fbTplPrice").value = data.fbPrice;
+      document.getElementById("fbTplLocation").value = data.fbLocation;
+      document.getElementById("fbTplTerms").value = data.fbTerms;
+      document.getElementById("fbTplBody").value = data.fbBody;
+      document.getElementById("fbToggleEmoji").checked = !!data.fbEmoji;
+      document.getElementById("fbToggleFooter").checked = !!data.fbFooter;
+      document.getElementById("fbToggleCta").checked = !!data.fbCta;
+
+      document.getElementById("ebayTplTitle").value = data.ebayTitle;
+      document.getElementById("ebayTplPrice").value = data.ebayPrice;
+      document.getElementById("ebayTplShipping").value = data.ebayShipping;
+      document.getElementById("ebayTplCondSelect").value = data.ebayCondSelect;
+      document.getElementById("ebayTplCondDesc").value = data.ebayCondDesc;
+      document.getElementById("ebayTplBody").value = data.ebayBody;
+      document.getElementById("ebayToggleFooter").checked = !!data.ebayFooter;
+
+      switchTplTab("fb");
+      updateTplPreviews();
+      templateModal.classList.remove("hidden");
+    }
+
+    function closeTemplateModal() {
+      templateModal.classList.add("hidden");
+    }
+
+    document.getElementById("closeTemplateModal").addEventListener("click", closeTemplateModal);
+    templateModal.addEventListener("click", (e) => {
+      if (e.target === templateModal) closeTemplateModal();
+    });
+
+    tplTabFb.addEventListener("click", () => switchTplTab("fb"));
+    tplTabEbay.addEventListener("click", () => switchTplTab("ebay"));
+
+    document.getElementById("ebayFmtPlain").addEventListener("click", () => {
+      currentEbayFmt = "plain";
+      document.getElementById("ebayFmtPlain").className = "px-2.5 py-1 rounded-md bg-slate-900 text-white dark:bg-indigo-600 cursor-pointer";
+      document.getElementById("ebayFmtHtml").className = "px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300 cursor-pointer";
+      updateTplPreviews();
+    });
+    document.getElementById("ebayFmtHtml").addEventListener("click", () => {
+      currentEbayFmt = "html";
+      document.getElementById("ebayFmtHtml").className = "px-2.5 py-1 rounded-md bg-slate-900 text-white dark:bg-indigo-600 cursor-pointer";
+      document.getElementById("ebayFmtPlain").className = "px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-300 cursor-pointer";
+      updateTplPreviews();
+    });
+
+    [
+      "fbTplTitle", "fbTplPrice", "fbTplLocation", "fbTplTerms", "fbTplBody",
+      "fbToggleEmoji", "fbToggleFooter", "fbToggleCta",
+      "ebayTplTitle", "ebayTplPrice", "ebayTplShipping", "ebayTplCondSelect",
+      "ebayTplCondDesc", "ebayTplBody", "ebayToggleFooter"
+    ].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener("input", updateTplPreviews);
+      el.addEventListener("change", updateTplPreviews);
+    });
+
+    document.getElementById("tplSaveBtn").addEventListener("click", () => {
+      if (!currentTplItem) return;
+      customTemplates[currentTplItem.id] = {
+        fbTitle: document.getElementById("fbTplTitle").value,
+        fbPrice: document.getElementById("fbTplPrice").value,
+        fbLocation: document.getElementById("fbTplLocation").value,
+        fbTerms: document.getElementById("fbTplTerms").value,
+        fbBody: document.getElementById("fbTplBody").value,
+        fbEmoji: document.getElementById("fbToggleEmoji").checked,
+        fbFooter: document.getElementById("fbToggleFooter").checked,
+        fbCta: document.getElementById("fbToggleCta").checked,
+        ebayTitle: document.getElementById("ebayTplTitle").value,
+        ebayPrice: document.getElementById("ebayTplPrice").value,
+        ebayShipping: document.getElementById("ebayTplShipping").value,
+        ebayCondSelect: document.getElementById("ebayTplCondSelect").value,
+        ebayCondDesc: document.getElementById("ebayTplCondDesc").value,
+        ebayBody: document.getElementById("ebayTplBody").value,
+        ebayFooter: document.getElementById("ebayToggleFooter").checked
+      };
+      try {
+        localStorage.setItem(TPL_STORAGE_KEY, JSON.stringify(customTemplates));
+      } catch (e) {}
+      showToast("Custom template saved!");
+    });
+
+    document.getElementById("tplResetBtn").addEventListener("click", () => {
+      if (!currentTplItem) return;
+      delete customTemplates[currentTplItem.id];
+      try {
+        localStorage.setItem(TPL_STORAGE_KEY, JSON.stringify(customTemplates));
+      } catch (e) {}
+      openTemplateModal(currentTplItem.id);
+      showToast("Reset to default template");
+    });
+
+    document.getElementById("fbCopyTitleBtn").addEventListener("click", () => {
+      copyText(buildFbAdText().title, "Copied FB Title!");
+    });
+    document.getElementById("fbCopyPriceBtn").addEventListener("click", () => {
+      copyText(buildFbAdText().price, "Copied FB Price!");
+    });
+    document.getElementById("fbCopyFullBtn").addEventListener("click", () => {
+      copyText(buildFbAdText().full, "Copied Full FB Ad!");
+    });
+    document.getElementById("ebayCopyTitleBtn").addEventListener("click", () => {
+      copyText(buildEbayOutputs().title, "Copied eBay Title!");
+    });
+    document.getElementById("ebayCopyPlainBtn").addEventListener("click", () => {
+      copyText(buildEbayOutputs().plain, "Copied eBay Description (Plain)!");
+    });
+    document.getElementById("ebayCopyHtmlBtn").addEventListener("click", () => {
+      copyText(buildEbayOutputs().html, "Copied eBay HTML Code!");
+    });
+
+    // Search input handlers
+    const searchInput = document.getElementById("searchInput");
+    const clearSearch = document.getElementById("clearSearch");
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      clearSearch.classList.toggle("hidden", !searchQuery);
+      renderCards();
+    });
+    clearSearch.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      clearSearch.classList.add("hidden");
+      renderCards();
+    });
+
+    // Reset Filters button
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      activeCategory = "All";
+      searchQuery = "";
+      hideListed = false;
+      searchInput.value = "";
+      clearSearch.classList.add("hidden");
+      document.getElementById("toggleHideListed").textContent = "Hide Listed";
+      renderCategoryPills();
+      renderCards();
+    });
+
+    // Hide Listed toggle
+    const toggleHideListedBtn = document.getElementById("toggleHideListed");
+    toggleHideListedBtn.addEventListener("click", () => {
+      hideListed = !hideListed;
+      toggleHideListedBtn.textContent = hideListed ? "Show Listed" : "Hide Listed";
+      toggleHideListedBtn.classList.toggle("bg-slate-900", hideListed);
+      toggleHideListedBtn.classList.toggle("text-white", hideListed);
+      toggleHideListedBtn.classList.toggle("dark:bg-indigo-600", hideListed);
+      renderCards();
+    });
+
+    // Theme toggle
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle("dark", isDark);
+      const icon = isDark ? "☀️" : "🌙";
+      const label = isDark ? "Light" : "Dark";
+      const mIcon = document.getElementById("themeIconMobile");
+      const dIcon = document.getElementById("themeIconDesktop");
+      const dLabel = document.getElementById("themeLabelDesktop");
+      if (mIcon) mIcon.textContent = icon;
+      if (dIcon) dIcon.textContent = icon;
+      if (dLabel) dLabel.textContent = label;
+    }
+
+    function toggleTheme() {
+      const isDark = !document.documentElement.classList.contains("dark");
+      applyTheme(isDark);
+      try { localStorage.setItem("fabschoicegrabs_theme", isDark ? "dark" : "light"); } catch (e) {}
+    }
+
+    document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+    document.getElementById("themeToggleDesktop").addEventListener("click", toggleTheme);
+    try {
+      const savedTheme = localStorage.getItem("fabschoicegrabs_theme");
+      if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        applyTheme(true);
+      }
+    } catch (e) {}
+
+    // Global Auto-Match Photos batch uploader
+    const autoMatchBtn = document.getElementById("autoMatchBtn");
+    const autoMatchInput = document.getElementById("autoMatchInput");
+    autoMatchBtn.addEventListener("click", () => autoMatchInput.click());
+    autoMatchInput.addEventListener("change", async () => {
+      const files = Array.from(autoMatchInput.files || []);
+      let matched = 0;
+      for (const file of files) {
+        const entry = filenameLookup.get(file.name.toLowerCase());
+        if (entry) {
+          try {
+            const dataUrl = await fileToDataUrl(file);
+            await savePhotoToDB(entry.listingId, entry.filename, dataUrl);
+            matched++;
+          } catch (err) {
+            console.error("Error saving photo:", file.name, err);
+          }
+        }
+      }
+      autoMatchInput.value = "";
+      if (matched > 0) {
+        showToast(`Auto-matched ${matched} photo${matched > 1 ? "s" : ""}!`);
+        renderCards();
+      } else if (files.length > 0) {
+        showToast("No exact filename matches found.");
+      }
+    });
+
+    // Boot app
+    (async function init() {
+      await openDB();
+      await loadAllPhotosFromDB();
+      renderCategoryPills();
+      renderCards();
+    })();
+  </script>
+</body>
+</html>
